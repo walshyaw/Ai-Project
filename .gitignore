@@ -5,3 +5,5 @@ version_notes.pdf
 version_notes.tex
 .vscode/
 __pycache__/
+*.docx
+*.md
