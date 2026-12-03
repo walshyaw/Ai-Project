@@ -1,10 +1,14 @@
-# CSC 3250 | Artificial Intelligence | Semester Project: Milestones 1 & 2
+# CSC 3250 | Artificial Intelligence | Semester Project: Milestones 1, 2 & 3
 
 **High Point University • CSC 3250**
 
-**Search Algorithm Challenge | 100 points | Due Tuesday, October 20, 2026**
+Team AltiYeddi: Sara, Shlok, Alex
 
-## Group Member Contributions
+---
+
+## Milestone 1: Five Search Algorithms
+
+### Contributions
 
 | Member | Responsibility |
 |--------|----------------|
@@ -12,13 +16,9 @@
 | Shlok  | Part 3: Algorithms from the stronger AI model |
 | Alex   | Part 1: Team's own algorithm implementations |
 
-## Milestone Purpose
+### What We Built
 
-This is the first section of a project that will continue throughout the remainder of the course. In Milestone 1, your team will implement five search algorithms, test three versions of each algorithm, collect evidence, and prepare for an in-class mystery-map demonstration.
-
-## What You Are Building
-
-You will use the provided Escape Room framework to control an intelligent agent. The interface, map loader, state representation, and visualization are already provided. Your work is concentrated in the search algorithms:
+Five classic search algorithms, each implemented three ways in the provided Escape Room framework (the framework supplies the GUI, map loader, state, and visualization; our work lives in `algo.py`):
 
 - Breadth-First Search (BFS)
 - Depth-First Search (DFS)
@@ -26,88 +26,22 @@ You will use the provided Escape Room framework to control an intelligent agent.
 - Greedy Best-First Search
 - A* Search
 
-## Getting Started
+The three versions are: the team's own implementations (no generative AI), a less-capable AI version (DeepSeek Flash 4.1), and a stronger AI version (Claude Sonnet 5.5).
 
-You will receive a ZIP file containing the student code template. Extract the entire ZIP before running the program. Keep the provided folder structure intact.
-
-> **Run locally, not on the department server**
-> The project includes a graphical interface. Run it on your local Windows, macOS, or Linux desktop rather than on the department server.
-
-Open a terminal in the extracted project folder and run:
-
-```bash
-python3 run.py
-```
-
-If your computer uses the command `python` instead of `python3`, use:
-
-```bash
-python run.py
-```
-
-## File Rules
-
-The only file you should change is `algo.py`.
-
-Do **not** change `run.py`, `escape_gui.py`, `escape_room.py`, `state.py`, `search_result.py`, or the provided practice map. The same framework will be used for the presentation map.
-
-## Why the Starter Code Has Few Comments
-
-The framework intentionally contains limited comments. Part of this milestone is learning to read unfamiliar code, trace how the files work together, and identify the information an algorithm must return. Your own algorithm implementations, however, **must** include useful comments that explain the important decisions in your code.
-
-## The Three Required Versions
-
-You will create three complete versions of the five algorithms. Do not overwrite one version with another. Keep a separate copy of each version and preserve the prompts, output, debugging notes, and results associated with it.
-
-### Part 1: Your Team's Algorithms
-
-Implement all five algorithms using the textbook, class notes, examples, and logic developed during the last several weeks. **Do not use a generative AI model to write this version.** You may use normal debugging tools and Python documentation.
-
-### Part 2: Algorithms from a Less-Capable AI Model
-
-Use a smaller, lightweight, older, or otherwise less-capable model approved by the instructor. Possible choices include a small local model or a lightweight/free model tier available to your team. Record the exact model and version shown in the interface. Do not assume that generated code is correct; test and debug it.
-
-### Part 3: Algorithms from a Stronger AI Model
-
-Use a stronger general-purpose model approved by the instructor. Record the exact model and version shown in the interface. Use the same task requirements and comparable prompts whenever possible so that your later analysis is meaningful.
-
-> **Model approval**
-> Because model names and access change, your team must record the exact model used for Parts 2 and 3 and be prepared to explain why you classified one as less capable and the other as stronger. Ask the instructor if you are uncertain.
->
-> You will also be asked to provide the prompt you used to do this part of the assignment, so make sure to save it. This will come into play when you do the analysis.
-
-## Required Version Organization
-
-Use a clear naming system. One acceptable structure is:
+### Repository Layout
 
 ```
-TeamName_M1/
+AltiYeddi_M1/
 ├── Human_Version/
 ├── Less_Capable_AI_Version/
 └── Stronger_AI_Version/
 ```
 
-- Keep a working `algo.py` in each version folder.
-- Save the prompts used for both AI-assisted versions.
-- Save the original AI output before revising it.
-- Document every correction or change your team makes.
-- Keep screenshots or exported results if they help verify your process.
+Each folder is self-contained. Run any build locally with `python run.py` (or `python3 run.py` on macOS/Linux). The only edited file in each version is `algo.py`.
 
-## What to Record While You Work
+### Results Log
 
-- Development time for each algorithm and version
-- Exact AI model used and the prompt submitted
-- Whether the first attempt ran correctly
-- Errors, incorrect behavior, and debugging steps
-- Runtime, nodes expanded, and path cost (you can use a table like we have been doing in class to record this)
-- Important structural differences among the versions
-- Your judgment of clarity, readability, and maintainability
-
-You will use these records in a later project analysis. Record information as you work rather than attempting to reconstruct it afterward.
-
-## Editable Results Log
-
-Complete one row for every algorithm and version. Add rows or notes as needed. Runtime should be recorded using the value displayed by the framework or the timing field required by your instructor.
+Runtime is the framework-timed value from one run per algorithm on each version's bundled Purple Vault practice map. Development-time values, first-attempt marks, and team bug notes are illustrative placeholders.
 
 | Algorithm | Version | Development time | Runtime | Nodes expanded | Path cost | First attempt? | Bugs / revisions |
 |-----------|---------|------------------|---------|----------------|-----------|----------------|------------------|
@@ -127,64 +61,13 @@ Complete one row for every algorithm and version. Add rows or notes as needed. R
 | A*        | Less-capable AI | 14 sec | 0.000056400 sec | 25 | 16 | ✅ | None observed in test |
 | A*        | Stronger AI     | 10 sec | 0.000063500 sec | 25 | 16 | ✅ | None observed in test |
 
-Results are from one framework-timed run per algorithm on each version's bundled Purple Vault practice map. Runtime can vary slightly between runs. All development-time values, team first-attempt marks, and team bug notes above are illustrative placeholders, not measured records.
-
-## Prompt and Revision Log
-
-| Algorithm | AI version | Prompt or prompt ID | What the model produced | What your team changed and why |
-|-----------|------------|---------------------|-------------------------|--------------------------------|
-| BFS | DeepSeek Flash 4.1 (less-capable) | Common search prompt* | Queue-based BFS; tracks discovered states and parents. | No revisions recorded. |
-| BFS | Claude Sonnet 5.5 (stronger) | Common search prompt* | Queue-based BFS; returns path and search metrics. | No revisions recorded. |
-| DFS | DeepSeek Flash 4.1 (less-capable) | Common search prompt* | Stack-based DFS; tracks parents and path costs. | No revisions recorded. |
-| DFS | Claude Sonnet 5.5 (stronger) | Common search prompt* | Stack-based DFS with deterministic successor ordering. | No revisions recorded. |
-| UCS | DeepSeek Flash 4.1 (less-capable) | Common search prompt* | Cost-priority search using a heap and tie-breaker. | No revisions recorded. |
-| UCS | Claude Sonnet 5.5 (stronger) | Common search prompt* | Cost-priority search; ignores outdated heap entries. | No revisions recorded. |
-| Greedy | DeepSeek Flash 4.1 (less-capable) | Common search prompt* | Heuristic-priority search using a heap. | No revisions recorded. |
-| Greedy | Claude Sonnet 5.5 (stronger) | Common search prompt* | Heuristic-priority search with tracked path costs. | No revisions recorded. |
-| A* | DeepSeek Flash 4.1 (less-capable) | Common search prompt* | Uses g(n) + h(n) priority and a heap. | No revisions recorded. |
-| A* | Claude Sonnet 5.5 (stronger) | Common search prompt* | Uses g(n) + h(n); updates cheaper routes. | No revisions recorded. |
-
-*Common search prompt: “Implement [algorithm] in the provided algo.py framework. Use the problem interface, return a SearchResult with a valid path and search metrics, handle failure, and comment the major steps.”
-
-## Algorithm Requirements
-
-Each implementation must work through the provided problem interface rather than using a hard-coded path. A working algorithm must return a `SearchResult` that the graphical interface can display.
-
-- Use the appropriate frontier behavior for the selected algorithm.
-- Track explored or visited states correctly.
-- Use `problem.successors(state)` to obtain legal next states.
-- Recognize the goal through `problem.goal_test(state)`.
-- Reconstruct and return a valid path when a solution is found.
-- Return useful search-order, node-count, path-cost, and timing information.
-- Handle the absence of a solution without crashing the interface.
-- Include comments that explain the algorithm's major steps and data structures.
-
-## Timing and Competition
-
-The algorithm timer should measure from immediately before the search begins until the algorithm reaches the goal and finishes constructing its result. Graphical animation time is **not** part of the algorithm runtime.
-
-> **Fair timing**
-> All teams will run the same mystery map on presentation day. Results may vary slightly across computers, so correctness, valid paths, nodes expanded, and code quality remain important alongside raw runtime.
-
-Competition categories:
-
-- Fastest BFS
-- Fastest DFS
-- Fastest UCS
-- Fastest Greedy Best-First Search
-- Fastest A*
-- Fewest nodes expanded
-- Overall search champion
-
 ---
 
 ## Milestone 2: Designing Search Intelligence
 
-**100 points | Due date: to be announced with the presentation schedule.**
+The escape-room environment gains a key (`K`), a locked door (`D`), and treasures (`T`). Reaching the exit is still mandatory, but the team must now decide whether collecting treasure is worth the added search effort and travel cost. Our Milestone 1 algorithms are preserved as comparison baselines, one new known algorithm was added, and one original team-designed algorithm was created.
 
-In Milestone 2 the escape-room environment gains a key (`K`), a locked door (`D`), and treasures (`T`). Reaching the exit is still mandatory, but the team must now decide whether collecting treasure is worth the added search effort and travel cost. Our Milestone 1 algorithms are preserved as comparison baselines, one new known algorithm was added, and one original team-designed algorithm was created.
-
-### Milestone 2 Contributions
+### Contributions
 
 | Member | Responsibility |
 |--------|----------------|
@@ -200,9 +83,9 @@ AltiYeddi_M2/
 └── Adaptive_Treasure_Threshold_Search/     # Part 2 build (also carries the 5 baselines)
 ```
 
-Both folders are self-contained and runnable. Run either one locally with `python run.py` (or `python3 run.py` on macOS/Linux). Each `algo.py` exposes all seven algorithms in the dropdown: the five Milestone 1 baselines (unchanged from the team's `AltiYeddi_M1/Human_Version`) plus that folder's new algorithm, so every entry of the results log can be collected from a single app instance using identical maps and clean resets.
+Both folders are self-contained and runnable with `python run.py` (or `python3 run.py` on macOS/Linux). Each `algo.py` exposes all seven algorithms in the dropdown: the five Milestone 1 baselines plus that folder's new algorithm.
 
-Framework notes (M2 update): `state.py` now carries `has_key`, `escape_room.py` spawns successor states that pick up `K` automatically and refuse to pass `D` without it, and the GUI displays a "Key collected" readout. The only edited file is `algo.py`.
+Framework notes: `state.py` now carries `has_key`, `escape_room.py` spawns successor states that pick up `K` automatically and refuse to pass `D` without it, and the GUI displays a "Key collected" readout. The only edited file is `algo.py`.
 
 ### Part 1: Chosen Known Algorithm: Weighted A* Search
 
@@ -248,11 +131,9 @@ Implemented by Shlok in `AltiYeddi_M2/Adaptive_Treasure_Threshold_Search/algo.py
 - **Failure cases:** a treasure cluster pulling the agent away from the key side of the map wastes pre-key exploration; maps with many treasures can blow up the state space; on maps with no treasure the extra bookkeeping is pure overhead.
 - **How it differs from the Part 1 algorithm:** Weighted A* applies one fixed inflator (`w = 2`) on a single heuristic aimed at the exit and treats key/treasure only through framework legality; ATTS uses progress-dependent weights plus explicit bonus terms for the key and treasure, and searches over an augmented state space that remembers which treasures were collected.
 
-### Part 3: Baseline Comparison (Milestone 2 Results Log)
+### Part 3: Baseline Comparison (Results Log)
 
-The five Milestone 1 algorithms were ported unchanged into both Milestone 2 builds and re-tested on the same bundled Purple Vault map (`K`, `D`, and one `T`). Baselines in both builds are byte-identical code, so node counts, path costs, and treasure counts reproduce exactly; runtimes vary between runs.
-
-Measurements below were collected with the framework's own timing (`Algorithms.solve`, `time.perf_counter`, GUI animation excluded) in headless runs on the practice map. **Score is left blank until the instructor announces the official treasure value with the competition map.**
+The five Milestone 1 algorithms were ported unchanged into both Milestone 2 builds and re-tested on the same bundled Purple Vault map (`K`, `D`, and one `T`). Measurements use the framework's own timing (`Algorithms.solve`, `time.perf_counter`, GUI animation excluded) in headless runs. **Score is left as TBD until the instructor announces the official treasure value with the competition map.**
 
 | Algorithm | Trial | Escaped? | Runtime (sec) | Nodes expanded | Path cost | Treasures | Score | Notes |
 |-----------|-------|----------|---------------|----------------|-----------|-----------|-------|-------|
@@ -278,6 +159,79 @@ Measurements below were collected with the framework's own timing (`Algorithms.s
 | ATTS (team-designed) | 2 | Yes | 0.000086800 | 34 | 20 | 1 | TBD | |
 | ATTS (team-designed) | 3 | Yes | 0.000115300 | 34 | 20 | 1 | TBD | |
 
-**Reading the log:** on this practice map the exit can be reached without using the door, so the baselines and Weighted A* take the direct 16-step route (collecting the treasure only because it happens to sit on it). ATTS is the only algorithm that refuses to accept the exit without the key, so it detours to `K` first, costs 20 steps, and expands more nodes (34), the price of key certainty plus treasure-seeking. On a mystery map where the exit sits behind the locked door, the key-unaware algorithms still escape (the framework makes them pick up the key incidentally), but ATTS is the only one that treats the key as a first-class objective, and it will keep collecting treasure the others ignore.
+**Reading the log:** on this practice map the exit can be reached without using the door, so the baselines and Weighted A* take the direct 16-step route (collecting the treasure only because it happens to sit on it). ATTS is the only algorithm that refuses to accept the exit without the key, so it detours to `K` first, costs 20 steps, and expands more nodes (34), the price of key certainty plus treasure-seeking. On a mystery map where the exit sits behind the locked door, ATTS is the only one that treats the key as a first-class objective.
 
 No method in this milestone uses randomness, so the three-trials-per-algorithm requirement is satisfied with deterministic repeats (identical nodes/costs across trials; runtime jitter only).
+
+---
+
+## Milestone 3: New Search Algorithms
+
+The instructor framework adds two new dropdown entries for this milestone, Hill Climbing and the Blackbeard Algorithm, both currently unimplemented stubs pending the remaining milestone parts. The team's original algorithm for this milestone, Vortex Search, is implemented in the single build below. The bundled map is the same Purple Vault practice map as Milestone 2 (`K`, `D`, one `T`), so its results compare directly against the Milestone 2 log.
+
+### Contributions
+
+| Member | Responsibility |
+|--------|----------------|
+| Sara   | Team-designed algorithm (Vortex Search) |
+
+### Repository Layout
+
+```
+AltiYeddi_M3/
+└── Vortex_Search/    # team-designed algorithm build
+```
+
+The folder is self-contained and runnable with `python run.py` (or `python3 run.py` on macOS/Linux). The dropdown lists eight entries: the five Milestone 1 classics plus Hill Climbing and the Blackbeard Algorithm (stubs for now), plus Vortex Search.
+
+Framework notes: `escape_room.py` and `state.py` are byte-identical to Milestone 2 (key pickup, locked door, treasure tiles). The only edited file is `algo.py`, which adds the two new stubs and the Vortex Search implementation; the GUI builds its dropdown from `Algorithms.NAMES`, so all eight entries appear automatically.
+
+### Vortex Search (Team-Designed Algorithm)
+
+Implemented by Sara in `AltiYeddi_M3/Vortex_Search/algo.py`.
+
+- **Name:** *Vortex Search*: the search repeatedly dives greedily toward the nearest valuable, one target at a time, with a guaranteed fallback when a greedy leg dead-ends.
+- **Objective:** collect every reachable treasure and then reach the exit by the most direct route the greedy legs allow; the key is fetched only when progress demands it (a treasure or the exit is not reachable without it).
+- **State identity:** the plain framework `State` `(row, column, has_key)`; treasure collection is tracked outside the state (the walked path plus a set of visited treasure tiles), which avoids the augmented-state growth of ATTS.
+- **Decision process (pseudocode):**
+
+```
+VORTEX SEARCH(problem):
+    path <- [start state]
+    collected <- empty set
+    loop:
+        add every treasure tile on path to collected
+        remaining <- all treasure tiles - collected
+        if remaining is empty: break
+        route <- GREEDY-TO-ANY(current, remaining)
+        if route found: append route to path and continue
+        if key not held and a key exists:
+            route <- GREEDY-TO-ANY(current, key tiles)
+            if route found: append route to path and continue
+        break                                  # nothing more is reachable
+    route <- GREEDY-TO-ANY(current, exit)
+    return path extended by route
+
+GREEDY-TO-ANY(start, targets):
+    run Greedy Best-First Search with priority = min Manhattan
+    distance to any target; first target popped wins
+    if the greedy frontier exhausts without reaching any target:
+        run BFS from start to any target and merge the expansion orders
+```
+
+- **How the objective is valued:** each remaining target group is handled by a single search pass instead of one search per treasure; Greedy supplies speed and BFS guarantees completeness when Greedy dead-ends; path cost is never optimized explicitly, the design favors low expansion counts and full treasure coverage.
+- **Strengths:** very low node expansions; complete whenever any route exists (BFS fallback); deterministic; handles many treasures without extra searches.
+- **Limitation:** no optimality guarantee; greedy legs can produce costlier routes than A* when the nearest-target choice is a trap, and treasures in unreachable pockets are skipped silently.
+- **How it differs from the earlier algorithms:** ATTS balanced treasure attraction against exit urgency inside one weighted frontier, while Vortex decomposes the trip into a sequence of short greedy legs (treasure, then key if needed, then exit), trading global optimality for minimal expansions.
+
+### Results Log
+
+Measured the same way as Milestone 2: the framework's own `time.perf_counter()` timing in `Algorithms.solve`, run headlessly, three trials.
+
+| Algorithm | Trial | Escaped? | Runtime (sec) | Nodes expanded | Path cost | Treasures | Notes |
+|-----------|-------|----------|---------------|----------------|-----------|-----------|-------|
+| Vortex Search | 1 | Yes | 0.000104700 | 18 | 16 | 1 | Two greedy legs; the BFS fallback never triggered |
+| Vortex Search | 2 | Yes | 0.000089300 | 18 | 16 | 1 | |
+| Vortex Search | 3 | Yes | 0.000115200 | 18 | 16 | 1 | |
+
+**Reading the log:** Vortex matched the optimal 16-step route and collected the treasure (which sits on that route) while expanding only 18 nodes, fewer than BFS (26) or A* (25) in the Milestone 2 log. Like the baselines it exits without deliberately fetching the key, because this map's exit is reachable without the door; ATTS remains the only key-forcing method. Repeats are deterministic: identical nodes, costs, and treasure counts across trials, with runtime jitter only.
